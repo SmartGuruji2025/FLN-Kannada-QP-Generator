@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartGuruji - FLN ಕನ್ನಡ ಪ್ರಶ್ನೆಪತ್ರಿಕೆ ಜನರೇಟರ್ (LO-1 ರಿಂದ LO-4 | ತರಗತಿ 4 ರಿಂದ 10)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --sgknfln-primary: #b45309;
+      --sgknfln-primary-dark: #78350f;
+      --sgknfln-accent: #0f766e;
+      --sgknfln-bg: #f1f5f9;
+      --sgknfln-card: #ffffff;
+      --sgknfln-border: #cbd5e1;
+      --sgknfln-text: #0f172a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body.sgknfln-body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans Kannada', sans-serif;
+      background: var(--sgknfln-bg);
+      color: var(--sgknfln-text);
+      line-height: 1.65;
+    }
+
+    /* App Header (Hidden in Print) */
+    .sgknfln-app-header {
+      background: linear-gradient(135deg, #78350f, #b45309, #0f766e);
+      color: #ffffff;
+      padding: 18px 20px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .sgknfln-app-header h1 {
+      margin: 0 0 4px 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+
+    .sgknfln-app-header p {
+      margin: 0;
+      font-size: 0.96rem;
+      opacity: 0.95;
+    }
+
+    .sgknfln-container {
+      max-width: 1020px;
+      margin: 20px auto 40px auto;
+      padding: 0 14px;
+    }
+
+    .sgknfln-controls-card {
+      background: var(--sgknfln-card);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--sgknfln-border);
+      margin-bottom: 22px;
+    }
+
+    .sgknfln-section-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--sgknfln-primary-dark);
+      margin: 0 0 14px 0;
+      padding-bottom: 6px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .sgknfln-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .sgknfln-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .sgknfln-field label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1e293b;
+    }
+
+    .sgknfln-field input,
+    .sgknfln-field select {
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .sgknfln-field input:focus,
+    .sgknfln-field select:focus {
+      border-color: var(--sgknfln-primary);
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.14);
+    }
+
+    .sgknfln-lo-info {
+      background: #fffbeb;
+      border-left: 4px solid var(--sgknfln-primary);
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #78350f;
+      margin-bottom: 16px;
+    }
+
+    .sgknfln-btn-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .sgknfln-btn {
+      border: none;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .sgknfln-btn:hover {
+      opacity: 0.93;
+      transform: translateY(-1px);
+    }
+
+    .sgknfln-btn-primary { background: #b45309; color: #ffffff; }
+    .sgknfln-btn-print { background: #0f766e; color: #ffffff; }
+    .sgknfln-btn-key { background: #1d4ed8; color: #ffffff; }
+    .sgknfln-btn-both { background: #7c3aed; color: #ffffff; }
+    .sgknfln-btn-toggle { background: #334155; color: #ffffff; }
+
+    /* A4 Paper Preview Area */
+    .sgknfln-paper-wrapper {
+      background: #ffffff;
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 24px auto;
+      padding: 12mm 14mm 16mm 14mm;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+      border: 1px solid #cbd5e1;
+      position: relative;
+      color: #000000;
+      font-size: 13pt;
+      line-height: 1.6;
+    }
+
+    .sgknfln-paper-border {
+      border: 1.8px solid #1e293b;
+      padding: 12px 15px 24px 15px;
+      min-height: 268mm;
+      position: relative;
+    }
+
+    .sgknfln-paper-header {
+      text-align: center;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .sgknfln-school-name {
+      font-size: 14.5pt;
+      font-weight: 800;
+      margin: 0 0 2px 0;
+      color: #000000;
+    }
+
+    .sgknfln-test-title {
+      font-size: 13.5pt;
+      font-weight: 700;
+      margin: 2px 0 6px 0;
+      color: #000000;
+    }
+
+    .sgknfln-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4px 12px;
+      font-size: 11.5pt;
+      font-weight: 600;
+      text-align: left;
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #64748b;
+    }
+
+    .sgknfln-student-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 11.5pt;
+      font-weight: 600;
+      margin: 8px 0 10px 0;
+      padding: 6px 10px;
+      border: 1px solid #475569;
+      border-radius: 4px;
+      background: #f8fafc;
+    }
+
+    .sgknfln-lo-badge-bar {
+      font-size: 11pt;
+      font-weight: 700;
+      background: #f1f5f9;
+      border: 1px solid #334155;
+      padding: 5px 10px;
+      margin-bottom: 12px;
+      border-radius: 4px;
+    }
+
+    .sgknfln-q-section {
+      margin-bottom: 14px;
+      page-break-inside: avoid;
+    }
+
+    .sgknfln-q-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13pt;
+      font-weight: 800;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 2px;
+    }
+
+    .sgknfln-q-marks {
+      font-size: 11.5pt;
+      font-weight: 700;
+      white-space: nowrap;
+      margin-left: 10px;
+    }
+
+    .sgknfln-q-list {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    .sgknfln-q-list li {
+      margin-bottom: 7px;
+      font-size: 12.5pt;
+    }
+
+    .sgknfln-pic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .sgknfln-pic-card {
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sgknfln-pic-label {
+      font-size: 11.5pt;
+      font-weight: 700;
+    }
+
+    .sgknfln-scene-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 10px;
+      margin: 6px 0 10px 0;
+      background: #ffffff;
+    }
+
+    .sgknfln-hint-words {
+      font-size: 11.5pt;
+      background: #f8fafc;
+      border: 1px dashed #475569;
+      padding: 6px 10px;
+      border-radius: 5px;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .sgknfln-passage-box {
+      border: 1.4px solid #334155;
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 6px 0 10px 0;
+      font-size: 12.8pt;
+      line-height: 1.75;
+      font-weight: 500;
+    }
+
+    .sgknfln-dialogue-box {
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 8px 12px;
+      background: #f8fafc;
+      margin: 6px 0;
+      font-size: 12.2pt;
+    }
+
+    .sgknfln-box-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 6px 0;
+    }
+
+    .sgknfln-word-chip {
+      border: 1px solid #334155;
+      border-radius: 5px;
+      padding: 4px 10px;
+      font-size: 12.5pt;
+      font-weight: 700;
+      background: #f8fafc;
+    }
+
+    .sgknfln-kagunita-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 12pt;
+    }
+
+    .sgknfln-kagunita-table td {
+      border: 1px solid #000000;
+      padding: 4px 3px;
+      text-align: center;
+      font-weight: 700;
+      min-width: 30px;
+    }
+
+    .sgknfln-stage-tag {
+      display: inline-block;
+      font-size: 9.8pt;
+      font-weight: 700;
+      border: 1px solid #475569;
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+      background: #f8fafc;
+    }
+
+    .sgknfln-write-lines {
+      margin: 6px 0;
+    }
+
+    .sgknfln-line {
+      border-bottom: 1px dotted #475569;
+      height: 26px;
+      margin-bottom: 4px;
+      font-size: 11.5pt;
+      color: #334155;
+    }
+
+    .sgknfln-eval-box {
+      margin-top: 16px;
+      border: 1.5px solid #000000;
+      padding: 8px 10px;
+      border-radius: 4px;
+      font-size: 11pt;
+      page-break-inside: avoid;
+    }
+
+    .sgknfln-eval-title {
+      font-weight: 800;
+      text-align: center;
+      border-bottom: 1px solid #475569;
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .sgknfln-eval-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 14px;
+      font-weight: 600;
+    }
+
+    /* Small Corner Watermark */
+    .sgknfln-watermark {
+      position: absolute;
+      bottom: 6px;
+      right: 12px;
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: rgba(15, 23, 42, 0.38);
+      letter-spacing: 0.4px;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .sgknfln-answer-wrapper {
+      display: block;
+    }
+
+    .sgknfln-answer-wrapper.sgknfln-hidden {
+      display: none;
+    }
+
+    .sgknfln-ans-item {
+      margin-bottom: 8px;
+      font-size: 12pt;
+    }
+
+    @media (max-width: 820px) {
+      .sgknfln-paper-wrapper {
+        width: 100%;
+        min-height: auto;
+        padding: 12px;
+      }
+      .sgknfln-paper-border {
+        min-height: auto;
+      }
+      .sgknfln-meta-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* Strict A4 Print Rules - No Ads, No URLs, No UI Controls */
+    @page {
+      size: A4 portrait;
+      margin: 8mm 10mm;
+    }
+
+    @media print {
+      body.sgknfln-body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .sgknfln-no-print {
+        display: none !important;
+      }
+
+      .sgknfln-container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .sgknfln-paper-wrapper {
+        width: 100% !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+
+      .sgknfln-paper-border {
+        min-height: 274mm;
+        border: 1.6px solid #000000 !important;
+      }
+
+      body.sgknfln-print-paper-only #sgknfln-answer-paper {
+        display: none !important;
+      }
+
+      body.sgknfln-print-key-only #sgknfln-question-paper {
+        display: none !important;
+      }
+
+      body.sgknfln-print-key-only #sgknfln-answer-paper {
+        display: block !important;
+      }
+
+      body.sgknfln-print-both #sgknfln-answer-paper {
+        display: block !important;
+        page-break-before: always;
+      }
+
+      .sgknfln-watermark {
+        color: rgba(0, 0, 0, 0.35) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .sgknfln-lo-badge-bar,
+      .sgknfln-student-row,
+      .sgknfln-stage-tag,
+      .sgknfln-passage-box,
+      .sgknfln-dialogue-box,
+      .sgknfln-word-chip {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+
+<body class="sgknfln-body">
+
+  <!-- App Header (Not Printed) -->
+  <header class="sgknfln-app-header sgknfln-no-print">
+    <h1>FLN ಕನ್ನಡ ಪ್ರಶ್ನೆಪತ್ರಿಕೆ ಜನರೇಟರ್ (LO-1 ರಿಂದ LO-4 | ತರಗತಿ 4 ರಿಂದ 10)</h1>
+    <p>ಅಕ್ಷರ, ಪದ, ವಾಕ್ಯ, ಪ್ಯಾರಾ | ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವುದು | ಸ್ವತಃ ವಾಕ್ಯ ಬರೆಯುವುದು | ದಿನನಿತ್ಯದ ಕನ್ನಡ ಬಳಕೆ</p>
+  </header>
+
+  <main class="sgknfln-container">
+
+    <!-- Control Panel (Not Printed) -->
+    <section class="sgknfln-controls-card sgknfln-no-print">
+      <h2 class="sgknfln-section-title">ಪ್ರಶ್ನೆಪತ್ರಿಕೆ ವಿವರಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ</h2>
+
+      <div class="sgknfln-grid">
+        <div class="sgknfln-field">
+          <label for="sgknfln-test-name">ಪರೀಕ್ಷೆಯ ಹೆಸರು (Manual Test Name):</label>
+          <input type="text" id="sgknfln-test-name" value="FLN ಕನ್ನಡ ಕಲಿಕಾ ಮಟ್ಟದ ಪರೀಕ್ಷೆ - 2026" placeholder="ಪರೀಕ್ಷೆಯ ಹೆಸರು ಬರೆಯಿರಿ..." />
+        </div>
+
+        <div class="sgknfln-field">
+          <label for="sgknfln-school-name">ಶಾಲೆಯ ಹೆಸರು (ಐಚ್ಛಿಕ):</label>
+          <input type="text" id="sgknfln-school-name" value="ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ" placeholder="ಶಾಲೆಯ ಹೆಸರು ಬರೆಯಿರಿ..." />
+        </div>
+
+        <div class="sgknfln-field">
+          <label for="sgknfln-class">ತರಗತಿ ಆಯ್ಕೆಮಾಡಿ (4 ರಿಂದ 10):</label>
+          <select id="sgknfln-class">
+            <option value="4">4 ನೇ ತರಗತಿ (ಪ್ರಾಥಮಿಕ ಹಂತ)</option>
+            <option value="5">5 ನೇ ತರಗತಿ (ಪ್ರಾಥಮಿಕ ಹಂತ)</option>
+            <option value="6">6 ನೇ ತರಗತಿ (ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಹಂತ)</option>
+            <option value="7">7 ನೇ ತರಗತಿ (ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಹಂತ)</option>
+            <option value="8">8 ನೇ ತರಗತಿ (ಪ್ರೌಢ ಮೂಲಭೂತ ಹಂತ)</option>
+            <option value="9">9 ನೇ ತರಗತಿ (ಪ್ರೌಢ ಮೂಲಭೂತ ಹಂತ)</option>
+            <option value="10">10 ನೇ ತರಗತಿ (ಪ್ರೌಢ ಮೂಲಭೂತ ಹಂತ)</option>
+          </select>
+        </div>
+
+        <div class="sgknfln-field">
+          <label for="sgknfln-lo">ಕಲಿಕಾ ಫಲ (FLN LO) ಆಯ್ಕೆಮಾಡಿ:</label>
+          <select id="sgknfln-lo">
+            <option value="LO1">FLN LO-1 : ಅಕ್ಷರ, ಪದ, ವಾಕ್ಯ ಮತ್ತು ಪ್ಯಾರಾ ಹಂತ (ಸರಾಗ ಓದು)</option>
+            <option value="LO2">FLN LO-2 : ಉತ್ತರಿಸುವ ಹಂತ (ಯಾರು, ಏನು, ಎಲ್ಲಿ, ಏಕೆ)</option>
+            <option value="LO3">FLN LO-3 : ಬರೆಯುವ ಹಂತ (ಸ್ವತಃ 1, 2, 3-5 ವಾಕ್ಯಗಳು)</option>
+            <option value="LO4">FLN LO-4 : ಮಾತನಾಡುವ ಹಾಗೂ ಬಳಸುವ ಹಂತ (ದಿನನಿತ್ಯದ ಕನ್ನಡ)</option>
+            <option value="ALL">ಒಟ್ಟು FLN ಪರೀಕ್ಷೆ (LO-1 ರಿಂದ LO-4 ಎಲ್ಲಾ ಹಂತಗಳು)</option>
+          </select>
+        </div>
+
+        <div class="sgknfln-field">
+          <label for="sgknfln-marks">ಒಟ್ಟು ಅಂಕಗಳು ಆಯ್ಕೆಮಾಡಿ:</label>
+          <select id="sgknfln-marks">
+            <option value="10">10 ಅಂಕಗಳು (ಕನಿಷ್ಠ ಪರೀಕ್ಷೆ)</option>
+            <option value="20" selected>20 ಅಂಕಗಳು (ಪೂರ್ಣ ಪರೀಕ್ಷೆ)</option>
+          </select>
+        </div>
+
+        <div class="sgknfln-field">
+          <label for="sgknfln-date">ದಿನಾಂಕ:</label>
+          <input type="text" id="sgknfln-date" placeholder="DD/MM/YYYY" />
+        </div>
+      </div>
+
+      <div id="sgknfln-lo-desc-box" class="sgknfln-lo-info"></div>
+
+      <div class="sgknfln-btn-bar">
+        <button type="button" class="sgknfln-btn sgknfln-btn-primary" onclick="sgknflnGenerate()">
+          🔄 ಹೊಸ ಪ್ರಶ್ನೆಪತ್ರಿಕೆ ರಚಿಸಿ
+        </button>
+        <button type="button" class="sgknfln-btn sgknfln-btn-print" onclick="sgknflnPrint('paper')">
+          🖨️ ಪ್ರಶ್ನೆಪತ್ರಿಕೆ ಪ್ರಿಂಟ್ / PDF
+        </button>
+        <button type="button" class="sgknfln-btn sgknfln-btn-key" onclick="sgknflnPrint('key')">
+          📄 ಉತ್ತರ ಪತ್ರಿಕೆ ಪ್ರಿಂಟ್ / PDF
+        </button>
+        <button type="button" class="sgknfln-btn sgknfln-btn-both" onclick="sgknflnPrint('both')">
+          📚 ಪ್ರಶ್ನೆಪತ್ರಿಕೆ + ಉತ್ತರ PDF
+        </button>
+        <button type="button" class="sgknfln-btn sgknfln-btn-toggle" onclick="sgknflnToggleKey()">
+          👁️ ಉತ್ತರ ಪತ್ರಿಕೆ ತೋರಿಸಿ / ಮರೆಮಾಡಿ
+        </button>
+      </div>
+    </section>
+
+    <!-- A4 Question Paper Preview -->
+    <article id="sgknfln-question-paper" class="sgknfln-paper-wrapper">
+      <div class="sgknfln-paper-border">
+        <div class="sgknfln-paper-header">
+          <div id="sgknfln-out-school" class="sgknfln-school-name"></div>
+          <div id="sgknfln-out-test" class="sgknfln-test-title"></div>
+          <div class="sgknfln-meta-grid">
+            <div>ವಿಷಯ : ಕನ್ನಡ</div>
+            <div>ತರಗತಿ : <span id="sgknfln-out-class"></span></div>
+            <div>ಒಟ್ಟು ಅಂಕಗಳು : <span id="sgknfln-out-marks"></span></div>
+            <div>ಸಮಯ : <span id="sgknfln-out-time"></span></div>
+            <div>ದಿನಾಂಕ : <span id="sgknfln-out-date"></span></div>
+            <div>ಮೌಲ್ಯಮಾಪನ : FLN (LO-1 to 4)</div>
+          </div>
+        </div>
+
+        <div class="sgknfln-student-row">
+          <div>ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು : ____________________________________</div>
+          <div>ಹಾಜರಾತಿ ಸಂಖ್ಯೆ : _________</div>
+        </div>
+
+        <div id="sgknfln-out-lo-bar" class="sgknfln-lo-badge-bar"></div>
+
+        <!-- Questions Container -->
+        <div id="sgknfln-questions-container"></div>
+
+        <!-- FLN Evaluation Box -->
+        <div class="sgknfln-eval-box">
+          <div class="sgknfln-eval-title">ಶಿಕ್ಷಕರ ಮೌಲ್ಯಮಾಪನ ಹಾಗೂ FLN ವಿದ್ಯಾರ್ಥಿ ಗುರುತಿಸುವಿಕೆ ದಾಖಲೆ</div>
+          <div class="sgknfln-eval-grid">
+            <div>ಪಡೆದ ಅಂಕಗಳು : ______ / <span id="sgknfln-eval-total"></span></div>
+            <div>ಸಾಧನಾ ಹಂತ : [ &nbsp; ] ಶ್ರೇಣಿ A (80%+) &nbsp; [ &nbsp; ] ಶ್ರೇಣಿ B</div>
+            <div>FLN ವಿದ್ಯಾರ್ಥಿಯೇ? : [ &nbsp; ] ಹೌದು &nbsp;&nbsp; [ &nbsp; ] ಇಲ್ಲ</div>
+            <div>ಶಿಕ್ಷಕರ ಸಹಿ : ____________________</div>
+          </div>
+        </div>
+
+        <div class="sgknfln-watermark">SmartGuruji</div>
+      </div>
+    </article>
+
+    <!-- A4 Answer Key Preview -->
+    <article id="sgknfln-answer-paper" class="sgknfln-paper-wrapper sgknfln-answer-wrapper">
+      <div class="sgknfln-paper-border">
+        <div class="sgknfln-paper-header">
+          <div id="sgknfln-ans-school" class="sgknfln-school-name"></div>
+          <div id="sgknfln-ans-test" class="sgknfln-test-title"></div>
+          <div class="sgknfln-meta-grid">
+            <div>ದಾಖಲೆ : ಮಾದರಿ ಉತ್ತರ ಪತ್ರಿಕೆ</div>
+            <div>ತರಗತಿ : <span id="sgknfln-ans-class"></span></div>
+            <div>ಒಟ್ಟು ಅಂಕಗಳು : <span id="sgknfln-ans-marks"></span></div>
+          </div>
+        </div>
+
+        <div id="sgknfln-answers-container"></div>
+
+        <div class="sgknfln-watermark">SmartGuruji</div>
+      </div>
+    </article>
+
+  </main>
+
+  <script>
+    function sgShuffle(arr) {
+      const c = [...arr];
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    function sgPick(arr) {
+      return arr[Math.floor(Math.random() * arr.length)];
+    }
+
+    // Set Today's Date in English Digits
+    (function initDate() {
+      const d = new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      document.getElementById('sgknfln-date').value = `${dd}/${mm}/${yyyy}`;
+    })();
+
+    // ==========================================
+    // PRINT-SAFE INLINE SVG PICTURES
+    // ==========================================
+    const KN_PICTURES = [
+      {
+        word: 'ಮನೆ', first: 'ಮ', sent1: 'ಇದು ನಮ್ಮ ಸುಂದರ ಮನೆ.',
+        svg: `<svg width="76" height="66" viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="40,8 10,34 70,34" fill="#fca5a5" stroke="#000" stroke-width="2"/>
+          <rect x="18" y="34" width="44" height="30" fill="#fef3c7" stroke="#000" stroke-width="2"/>
+          <rect x="33" y="46" width="14" height="18" fill="#92400e" stroke="#000" stroke-width="1.5"/>
+          <rect x="22" y="40" width="8" height="8" fill="#bae6fd" stroke="#000" stroke-width="1.2"/>
+        </svg>`
+      },
+      {
+        word: 'ಮರ', first: 'ಮ', sent1: 'ಮರ ನಮಗೆ ನೆರಳು ಕೊಡುತ್ತದೆ.',
+        svg: `<svg width="76" height="66" viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+          <rect x="35" y="42" width="10" height="22" fill="#92400e" stroke="#000" stroke-width="1.8"/>
+          <circle cx="40" cy="26" r="18" fill="#86efac" stroke="#000" stroke-width="2"/>
+          <circle cx="26" cy="34" r="12" fill="#86efac" stroke="#000" stroke-width="1.8"/>
+          <circle cx="54" cy="34" r="12" fill="#86efac" stroke="#000" stroke-width="1.8"/>
+        </svg>`
+      },
+      {
+        word: 'ಕಮಲ', first: 'ಕ', sent1: 'ಕಮಲ ನಮ್ಮ ರಾಷ್ಟ್ರೀಯ ಹೂವು.',
+        svg: `<svg width="76" height="66" viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="40" cy="36" rx="10" ry="22" fill="#f9a8d4" stroke="#000" stroke-width="1.8"/>
+          <ellipse cx="26" cy="40" rx="9" ry="18" transform="rotate(-28 26 40)" fill="#fbcfe8" stroke="#000" stroke-width="1.8"/>
+          <ellipse cx="54" cy="40" rx="9" ry="18" transform="rotate(28 54 40)" fill="#fbcfe8" stroke="#000" stroke-width="1.8"/>
+          <path d="M16,56 Q40,64 64,56" fill="none" stroke="#15803d" stroke-width="3"/>
+        </svg>`
+      },
+      {
+        word: 'ಮೀನು', first: 'ಮೀ', sent1: 'ಮೀನು ನೀರಿನಲ್ಲಿ ಈಜುತ್ತದೆ.',
+        svg: `<svg width="76" height="66" viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="44" cy="36" rx="22" ry="14" fill="#93c5fd" stroke="#000" stroke-width="2"/>
+          <polygon points="22,36 8,24 8,48" fill="#60a5fa" stroke="#000" stroke-width="2"/>
+          <circle cx="56" cy="33" r="2.5" fill="#000"/>
+        </svg>`
+      },
+      {
+        word: 'ಸೂರ್ಯ', first: 'ಸೂ', sent1: 'ಸೂರ್ಯ ಪೂರ್ವದಲ್ಲಿ ಹುಟ್ಟುತ್ತಾನೆ.',
+        svg: `<svg width="76" height="66" viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="35" r="15" fill="#facc15" stroke="#000" stroke-width="2"/>
+          <line x1="40" y1="8" x2="40" y2="16" stroke="#000" stroke-width="2"/>
+          <line x1="40" y1="54" x2="40" y2="62" stroke="#000" stroke-width="2"/>
+          <line x1="13" y1="35" x2="21" y2="35" stroke="#000" stroke-width="2"/>
+          <line x1="59" y1="35" x2="67" y2="35" stroke="#000" stroke-width="2"/>
+        </svg>`
+      },
+      {
+        word: 'ಪುಸ್ತಕ', first: 'ಪು', sent1: 'ನಾನು ಪ್ರತಿದಿನ ಪುಸ್ತಕ ಓದುತ್ತೇನೆ.',
+        svg: `<svg width="76" height="66" viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12,18 Q26,14 40,22 Q54,14 68,18 L68,54 Q54,50 40,58 Q26,50 12,54 Z" fill="#e0e7ff" stroke="#000" stroke-width="2"/>
+          <line x1="40" y1="22" x2="40" y2="58" stroke="#000" stroke-width="1.8"/>
+        </svg>`
+      },
+      {
+        word: 'ಚೆಂಡು', first: 'ಚೆಂ', sent1: 'ಮಕ್ಕಳು ಚೆಂಡು ಆಟ ಆಡುತ್ತಾರೆ.',
+        svg: `<svg width="76" height="66" viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="35" r="22" fill="#fed7aa" stroke="#000" stroke-width="2"/>
+          <path d="M24,20 Q40,35 24,50" fill="none" stroke="#000" stroke-width="1.8"/>
+          <path d="M56,20 Q40,35 56,50" fill="none" stroke="#000" stroke-width="1.8"/>
+          <line x1="18" y1="35" x2="62" y2="35" stroke="#000" stroke-width="1.6"/>
+        </svg>`
+      },
+      {
+        word: 'ಗಾಳಿಪಟ', first: 'ಗಾ', sent1: 'ಗಾಳಿಪಟ ಆಕಾಶದಲ್ಲಿ ಎತ್ತರಕ್ಕೆ ಹಾರುತ್ತದೆ.',
+        svg: `<svg width="76" height="66" viewBox="0 0 80 70" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="40,8 62,30 40,52 18,30" fill="#fdba74" stroke="#000" stroke-width="2"/>
+          <line x1="40" y1="8" x2="40" y2="52" stroke="#000" stroke-width="1.3"/>
+          <line x1="18" y1="30" x2="62" y2="30" stroke="#000" stroke-width="1.3"/>
+          <path d="M40,52 Q46,60 36,66" fill="none" stroke="#000" stroke-width="1.8"/>
+        </svg>`
+      }
+    ];
+
+    const KN_SCENES = [
+      {
+        title: 'ನಮ್ಮ ಶಾಲೆ',
+        hints: 'ಶಾಲೆ, ರಾಷ್ಟ್ರಧ್ವಜ, ಮರ, ಮೈದಾನ, ಮಕ್ಕಳು',
+        model: '1) ಇದು ನಮ್ಮ ಶಾಲೆಯ ಚಿತ್ರವಾಗಿದೆ. 2) ಶಾಲೆಯ ಮುಂದೆ ರಾಷ್ಟ್ರಧ್ವಜ ಹಾರಾಡುತ್ತಿದೆ. 3) ಶಾಲೆಯ ಪಕ್ಕದಲ್ಲಿ ಹಸಿರು ಮರವಿದೆ. 4) ನನಗೆ ನನ್ನ ಶಾಲೆ ತುಂಬಾ ಇಷ್ಟ.',
+        svg: `<svg width="210" height="115" viewBox="0 0 210 115" xmlns="http://www.w3.org/2000/svg" style="border:1px solid #94a3b8; border-radius:6px; background:#f0f9ff;">
+          <rect x="0" y="90" width="210" height="25" fill="#dcfce7"/>
+          <rect x="25" y="42" width="105" height="50" fill="#fde68a" stroke="#000" stroke-width="1.6"/>
+          <polygon points="20,42 77,16 135,42" fill="#f87171" stroke="#000" stroke-width="1.6"/>
+          <rect x="66" y="64" width="22" height="28" fill="#92400e" stroke="#000" stroke-width="1.3"/>
+          <rect x="35" y="54" width="18" height="14" fill="#bae6fd" stroke="#000" stroke-width="1.2"/>
+          <rect x="102" y="54" width="18" height="14" fill="#bae6fd" stroke="#000" stroke-width="1.2"/>
+          <text x="77" y="37" text-anchor="middle" font-size="11" font-weight="800" fill="#000">ಶಾಲೆ</text>
+          <line x1="168" y1="22" x2="168" y2="92" stroke="#000" stroke-width="2.2"/>
+          <rect x="168" y="24" width="28" height="6" fill="#fb923c" stroke="#000" stroke-width="0.8"/>
+          <rect x="168" y="30" width="28" height="6" fill="#ffffff" stroke="#000" stroke-width="0.8"/>
+          <rect x="168" y="36" width="28" height="6" fill="#22c55e" stroke="#000" stroke-width="0.8"/>
+        </svg>`
+      },
+      {
+        title: 'ಸುಂದರ ಪರಿಸರ',
+        hints: 'ಸೂರ್ಯ, ಮನೆ, ಮರ, ಬೆಟ್ಟ, ಹಸಿರು',
+        model: '1) ಚಿತ್ರದಲ್ಲಿ ಒಂದು ಸುಂದರ ಮನೆ ಇದೆ. 2) ಮನೆಯ ಪಕ್ಕದಲ್ಲಿ ಹಸಿರು ಮರವಿದೆ. 3) ಆಕಾಶದಲ್ಲಿ ಸೂರ್ಯ ಹೊಳೆಯುತ್ತಿದ್ದಾನೆ. 4) ಈ ಪರಿಸರ ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ.',
+        svg: `<svg width="210" height="115" viewBox="0 0 210 115" xmlns="http://www.w3.org/2000/svg" style="border:1px solid #94a3b8; border-radius:6px; background:#eff6ff;">
+          <circle cx="175" cy="24" r="14" fill="#facc15" stroke="#000" stroke-width="1.5"/>
+          <polygon points="0,85 50,35 100,85" fill="#cbd5e1" stroke="#000" stroke-width="1.3"/>
+          <rect x="0" y="85" width="210" height="30" fill="#bbf7d0"/>
+          <polygon points="105,36 72,62 138,62" fill="#fca5a5" stroke="#000" stroke-width="1.6"/>
+          <rect x="82" y="62" width="46" height="34" fill="#fef3c7" stroke="#000" stroke-width="1.6"/>
+          <rect x="98" y="75" width="14" height="21" fill="#92400e" stroke="#000" stroke-width="1.2"/>
+          <rect x="155" y="68" width="10" height="28" fill="#92400e" stroke="#000" stroke-width="1.3"/>
+          <circle cx="160" cy="54" r="16" fill="#4ade80" stroke="#000" stroke-width="1.5"/>
+        </svg>`
+      }
+    ];
+
+    const KN_SIGNBOARDS = [
+      {
+        svg: `<svg width="250" height="80" viewBox="0 0 250 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="238" height="68" rx="8" fill="#fef9c3" stroke="#000" stroke-width="2"/>
+          <text x="125" y="28" text-anchor="middle" font-size="13.5" font-weight="800" fill="#b91c1c">ಸೂಚನಾ ಫಲಕ</text>
+          <text x="125" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#000">ಪರಿಸರವನ್ನು ಸ್ವಚ್ಛವಾಗಿಡಿ.</text>
+          <text x="125" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#000">ಕಸವನ್ನು ಕಸದ ಬುಟ್ಟಿಯಲ್ಲಿ ಹಾಕಿ.</text>
+        </svg>`,
+        q1: 'ಈ ಸೂಚನಾ ಫಲಕವು ನಮಗೆ ಏನು ಹೇಳುತ್ತದೆ?',
+        a1: 'ಪರಿಸರವನ್ನು ಸ್ವಚ್ಛವಾಗಿಡಿ ಮತ್ತು ಕಸವನ್ನು ಕಸದ ಬುಟ್ಟಿಯಲ್ಲಿ ಹಾಕಿ.',
+        q2: 'ಕಸವನ್ನು ಎಲ್ಲಿ ಹಾಕಬೇಕು?',
+        a2: 'ಕಸದ ಬುಟ್ಟಿಯಲ್ಲಿ ಹಾಕಬೇಕು.'
+      },
+      {
+        svg: `<svg width="250" height="80" viewBox="0 0 250 80" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="6" width="238" height="68" rx="8" fill="#e0f2fe" stroke="#000" stroke-width="2"/>
+          <text x="125" y="28" text-anchor="middle" font-size="13.5" font-weight="800" fill="#1e3a8a">ಗ್ರಂಥಾಲಯ ಸೂಚನೆ</text>
+          <text x="125" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#000">ಸಮಯ : ಬೆಳಿಗ್ಗೆ 9 ರಿಂದ ಸಂಜೆ 5</text>
+          <text x="125" y="65" text-anchor="middle" font-size="11.5" font-weight="700" fill="#000">ಇಲ್ಲಿ ಶಾಂತಿ ಕಾಪಾಡಿ.</text>
+        </svg>`,
+        q1: 'ಗ್ರಂಥಾಲಯ ಯಾವ ಸಮಯದಲ್ಲಿ ತೆರೆದಿರುತ್ತದೆ?',
+        a1: 'ಬೆಳಿಗ್ಗೆ 9 ರಿಂದ ಸಂಜೆ 5 ರವರೆಗೆ.',
+        q2: 'ಗ್ರಂಥಾಲಯದಲ್ಲಿ ನಾವು ಏನು ಪಾಲಿಸಬೇಕು?',
+        a2: 'ಶಾಂತಿ ಕಾಪಾಡಬೇಕು.'
+      }
+    ];
+
+    // ==========================================
+    // KANNADA QUESTION BANKS
+    // ==========================================
+    const KAGUNITA_SETS = [
+      { base: 'ಕ', full: ['ಕ', 'ಕಾ', 'ಕಿ', 'ಕೀ', 'ಕು', 'ಕೂ', 'ಕೆ', 'ಕೇ', 'ಕೈ', 'ಕೊ', 'ಕೋ', 'ಕೌ'], blanks: [1, 3, 6, 9] },
+      { base: 'ಮ', full: ['ಮ', 'ಮಾ', 'ಮಿ', 'ಮೀ', 'ಮು', 'ಮೂ', 'ಮೆ', 'ಮೇ', 'ಮೈ', 'ಮೊ', 'ಮೋ', 'ಮೌ'], blanks: [2, 4, 7, 10] },
+      { base: 'ಪ', full: ['ಪ', 'ಪಾ', 'ಪಿ', 'ಪೀ', 'ಪು', 'ಪೂ', 'ಪೆ', 'ಪೇ', 'ಪೈ', 'ಪೊ', 'ಪೋ', 'ಪೌ'], blanks: [1, 4, 8, 10] }
+    ];
+
+    const SAJATI_WORDS = [
+      { w: 'ಅಮ್ಮ', o: 'ಮ್ಮ' }, { w: 'ಅಪ್ಪ', o: 'ಪ್ಪ' }, { w: 'ಅಕ್ಕ', o: 'ಕ್ಕ' },
+      { w: 'ಅಣ್ಣ', o: 'ಣ್ಣ' }, { w: 'ಹಳ್ಳಿ', o: 'ಳ್ಳಿ' }, { w: 'ಕಲ್ಲು', o: 'ಲ್ಲು' }, { w: 'ಹಣ್ಣು', o: 'ಣ್ಣು' }
+    ];
+
+    const VIJATI_WORDS = [
+      { w: 'ಪುಸ್ತಕ', o: 'ಸ್ತ' }, { w: 'ಸೂರ್ಯ', o: 'ರ್ಯ' }, { w: 'ಚಂದ್ರ', o: 'ಂದ್ರ' },
+      { w: 'ಭಕ್ತಿ', o: 'ಕ್ತಿ' }, { w: 'ವಿದ್ಯೆ', o: 'ದ್ಯೆ' }, { w: 'ಸ್ವಪ್ನ', o: 'ಸ್ವ / ಪ್ನ' }
+    ];
+
+    const NON_OTTAKSHARA_WORDS = ['ಮನೆ', 'ಮರ', 'ಕಮಲ', 'ಪದಕ', 'ಅರಮನೆ', 'ಸರಪಳಿ', 'ಗಣಪತಿ', 'ಬಡತನ'];
+
+    const LO2_PASSAGES_BASIC = [
+      {
+        title: 'ರವಿ ಮತ್ತು ಹೂದೋಟ',
+        text: 'ರವಿ 4 ನೇ ತರಗತಿಯಲ್ಲಿ ಓದುತ್ತಿದ್ದಾನೆ. ಅವನ ಮನೆಯ ಮುಂದೆ ಒಂದು ಚಿಕ್ಕ ಹೂದೋಟ ಇದೆ. ಅವನು ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ ಗಿಡಗಳಿಗೆ ನೀರು ಹಾಕುತ್ತಾನೆ, ಏಕೆಂದರೆ ನೀರು ಹಾಕುವುದರಿಂದ ಗಿಡಗಳು ಚೆನ್ನಾಗಿ ಬೆಳೆಯುತ್ತವೆ.',
+        qs: [
+          { tag: 'ಯಾರು?', q: 'ಗಿಡಗಳಿಗೆ ಪ್ರತಿದಿನ ನೀರು ಹಾಕುವವರು ಯಾರು?', a: 'ರವಿ' },
+          { tag: 'ಏನು?', q: 'ರವಿ ಗಿಡಗಳಿಗೆ ಏನು ಹಾಕುತ್ತಾನೆ?', a: 'ನೀರು ಹಾಕುತ್ತಾನೆ.' },
+          { tag: 'ಎಲ್ಲಿ?', q: 'ಚಿಕ್ಕ ಹೂದೋಟ ಎಲ್ಲಿ ಇದೆ?', a: 'ರವಿ ಮನೆಯ ಮುಂದೆ ಇದೆ.' },
+          { tag: 'ಏಕೆ?', q: 'ರವಿ ಗಿಡಗಳಿಗೆ ನೀರು ಏಕೆ ಹಾಕುತ್ತಾನೆ?', a: 'ಏಕೆಂದರೆ ನೀರು ಹಾಕುವುದರಿಂದ ಗಿಡಗಳು ಚೆನ್ನಾಗಿ ಬೆಳೆಯುತ್ತವೆ.' }
+        ]
+      },
+      {
+        title: 'ಗೀತಾಳ ಪ್ರಾಮಾಣಿಕತೆ',
+        text: 'ಗೀತಾ ಒಬ್ಬ ಒಳ್ಳೆಯ ವಿದ್ಯಾರ್ಥಿನಿ. ಅವಳಿಗೆ ಶಾಲೆಯ ಮೈದಾನದಲ್ಲಿ ಒಂದು ಪೆನ್ ಸಿಕ್ಕಿತು. ಅವಳು ಆ ಪೆನ್ನನ್ನು ತಕ್ಷಣ ಶಿಕ್ಷಕರಿಗೆ ಕೊಟ್ಟಳು, ಏಕೆಂದರೆ ಬೇರೆಯವರ ವಸ್ತುವನ್ನು ನಾವು ಇಟ್ಟುಕೊಳ್ಳಬಾರದು.',
+        qs: [
+          { tag: 'ಯಾರು?', q: 'ಪೆನ್ನನ್ನು ಶಿಕ್ಷಕರಿಗೆ ಕೊಟ್ಟವರು ಯಾರು?', a: 'ಗೀತಾ' },
+          { tag: 'ಏನು?', q: 'ಗೀತಾಳಿಗೆ ಮೈದಾನದಲ್ಲಿ ಏನು ಸಿಕ್ಕಿತು?', a: 'ಒಂದು ಪೆನ್ ಸಿಕ್ಕಿತು.' },
+          { tag: 'ಎಲ್ಲಿ?', q: 'ಗೀತಾಳಿಗೆ ಪೆನ್ ಎಲ್ಲಿ ಸಿಕ್ಕಿತು?', a: 'ಶಾಲೆಯ ಮೈದಾನದಲ್ಲಿ.' },
+          { tag: 'ಏಕೆ?', q: 'ಗೀತಾ ಪೆನ್ನನ್ನು ಶಿಕ್ಷಕರಿಗೆ ಏಕೆ ಕೊಟ್ಟಳು?', a: 'ಏಕೆಂದರೆ ಬೇರೆಯವರ ವಸ್ತುವನ್ನು ನಾವು ಇಟ್ಟುಕೊಳ್ಳಬಾರದು.' }
+        ]
+      }
+    ];
+
+    const LO2_PASSAGES_UPPER = [
+      {
+        title: 'ಸ್ವಚ್ಛ ಗ್ರಾಮ ಅಭಿಯಾನ',
+        text: 'ಭಾನುವಾರ ಬೆಳಿಗ್ಗೆ ಊರಿನ ಎಲ್ಲಾ ವಿದ್ಯಾರ್ಥಿಗಳು ಶಾಲೆಯ ಆವರಣದಲ್ಲಿ ಸೇರಿದರು. ಅವರು ಪೊರಕೆ ಹಿಡಿದು ಊರಿನ ರಸ್ತೆಗಳನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಿದರು. ವಿದ್ಯಾರ್ಥಿಗಳು ಈ ಕೆಲಸ ಮಾಡಿದರು, ಏಕೆಂದರೆ ಸ್ವಚ್ಛತೆಯಿಂದ ಆರೋಗ್ಯ ಚೆನ್ನಾಗಿರುತ್ತದೆ.',
+        qs: [
+          { tag: 'ಯಾರು?', q: 'ಭಾನುವಾರ ಬೆಳಿಗ್ಗೆ ಆವರಣದಲ್ಲಿ ಸೇರಿದವರು ಯಾರು?', a: 'ಊರಿನ ಎಲ್ಲಾ ವಿದ್ಯಾರ್ಥಿಗಳು.' },
+          { tag: 'ಏನು?', q: 'ವಿದ್ಯಾರ್ಥಿಗಳು ಪೊರಕೆ ಹಿಡಿದು ಏನು ಮಾಡಿದರು?', a: 'ಊರಿನ ರಸ್ತೆಗಳನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಿದರು.' },
+          { tag: 'ಎಲ್ಲಿ?', q: 'ವಿದ್ಯಾರ್ಥಿಗಳು ಎಲ್ಲಿ ಸೇರಿದ್ದರು?', a: 'ಶಾಲೆಯ ಆವರಣದಲ್ಲಿ.' },
+          { tag: 'ಏಕೆ?', q: 'ವಿದ್ಯಾರ್ಥಿಗಳು ರಸ್ತೆಗಳನ್ನು ಏಕೆ ಸ್ವಚ್ಛಗೊಳಿಸಿದರು?', a: 'ಏಕೆಂದರೆ ಸ್ವಚ್ಛತೆಯಿಂದ ಆರೋಗ್ಯ ಚೆನ್ನಾಗಿರುತ್ತದೆ.' }
+        ]
+      },
+      {
+        title: 'ರೈತ ನಮ್ಮ ಅನ್ನದಾತ',
+        text: 'ಬಸವಣ್ಣ ಒಬ್ಬ ಶ್ರಮಜೀವಿ ರೈತ. ಅವರು ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ ತಮ್ಮ ಹೊಲಕ್ಕೆ ಹೋಗಿ ಭತ್ತ ಮತ್ತು ತರಕಾರಿ ಬೆಳೆಯುತ್ತಾರೆ. ಅವರು ಹೊಲದಲ್ಲಿ ಬಹಳ ಕಷ್ಟಪಡುತ್ತಾರೆ, ಏಕೆಂದರೆ ಅವರು ಬೆಳೆದ ಆಹಾರದಿಂದಲೇ ನಮಗೆಲ್ಲಾ ಊಟ ಸಿಗುತ್ತದೆ.',
+        qs: [
+          { tag: 'ಯಾರು?', q: 'ಶ್ರಮಜೀವಿ ರೈತ ಯಾರು?', a: 'ಬಸವಣ್ಣ' },
+          { tag: 'ಏನು?', q: 'ಬಸವಣ್ಣ ಹೊಲದಲ್ಲಿ ಏನು ಬೆಳೆಯುತ್ತಾರೆ?', a: 'ಭತ್ತ ಮತ್ತು ತರಕಾರಿ.' },
+          { tag: 'ಎಲ್ಲಿ?', q: 'ಅವರು ಪ್ರತಿದಿನ ಬೆಳಿಗ್ಗೆ ಎಲ್ಲಿ ಹೋಗುತ್ತಾರೆ?', a: 'ತಮ್ಮ ಹೊಲಕ್ಕೆ.' },
+          { tag: 'ಏಕೆ?', q: 'ಅವರು ಹೊಲದಲ್ಲಿ ಬಹಳ ಕಷ್ಟಪಡುವುದು ಏಕೆ?', a: 'ಏಕೆಂದರೆ ಅವರು ಬೆಳೆದ ಆಹಾರದಿಂದಲೇ ನಮಗೆಲ್ಲಾ ಊಟ ಸಿಗುತ್ತದೆ.' }
+        ]
+      }
+    ];
+
+    const LO4_DIALOGUES = [
+      {
+        title: 'ಅಂಗಡಿಯವರು ಮತ್ತು ವಿದ್ಯಾರ್ಥಿ ಸಂಭಾಷಣೆ',
+        lines: [
+          'ವಿದ್ಯಾರ್ಥಿ : ಅಣ್ಣಾ, ನನಗೆ ಒಂದು ನೋಟ್ ಬುಕ್ ಮತ್ತು ಪೆನ್ ಕೊಡಿ.',
+          'ಅಂಗಡಿಯವರು : ತಗೋ, ಇದು ನೋಟ್ ಬುಕ್ ಮತ್ತು ಪೆನ್. ಒಟ್ಟು Rs. 30 ಆಯಿತು.',
+          'ವಿದ್ಯಾರ್ಥಿ : ತಗೊಳ್ಳಿ Rs. 30. ______________________ . (ಕೃತಜ್ಞತೆ ಹೇಳಿ)',
+          'ಅಂಗಡಿಯವರು : ಸರಿ, ಮತ್ತೆ ಬಾ.'
+        ],
+        ans: 'ಧನ್ಯವಾದಗಳು ಅಣ್ಣಾ!'
+      },
+      {
+        title: 'ಶಿಕ್ಷಕರು ಮತ್ತು ವಿದ್ಯಾರ್ಥಿ ಸಂಭಾಷಣೆ',
+        lines: [
+          'ವಿದ್ಯಾರ್ಥಿ : ನಮಸ್ಕಾರ ಸರ್, ನಾನು ಒಳಗೆ ಬರಬಹುದೇ?',
+          'ಶಿಕ್ಷಕರು : ಬಾ ಒಳಗೆ. ಇಂದು ಸ್ವಲ್ಪ ತಡವಾಗಲು ಕಾರಣ ಏನು?',
+          'ವಿದ್ಯಾರ್ಥಿ : ______________________ . (ಸೂಕ್ತ ಕಾರಣ ಹೇಳಿ)',
+          'ಶಿಕ್ಷಕರು : ಸರಿ, ನಾಳೆಯಿಂದ ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಬಾ.'
+        ],
+        ans: 'ಕ್ಷಮಿಸಿ ಸರ್, ಮಳೆ ಬಂದಿದ್ದರಿಂದ / ಸೈಕಲ್ ಕೆಟ್ಟಿದ್ದರಿಂದ ತಡವಾಯಿತು.'
+      }
+    ];
+
+    // ==========================================
+    // LO DESCRIPTION UPDATER
+    // ==========================================
+    function updateLODesc() {
+      const cls = parseInt(document.getElementById('sgknfln-class').value, 10);
+      const lo = document.getElementById('sgknfln-lo').value;
+      const box = document.getElementById('sgknfln-lo-desc-box');
+
+      const map = {
+        LO1: `<strong>FLN LO-1 (ತರಗತಿ ${cls}):</strong> ವಾಕ್ಯ/ಪ್ಯಾರಾವನ್ನು ಸರಾಗವಾಗಿ ಅರ್ಥಸಹಿತ ಓದಿ, ಅರ್ಥವನ್ನು ಹೇಳುವರು — ಅಕ್ಷರ ಹಂತ (ಸ್ವರ, ವ್ಯಂಜನ, ಕಾಗುಣಿತ, ಒತ್ತಕ್ಷರ), ಪದ ಹಂತ (2/3/4 ಅಕ್ಷರ), ವಾಕ್ಯ ಹಂತ (3-5 ಪದ) ಮತ್ತು ಪ್ಯಾರಾ ಹಂತ (3-5 ವಾಕ್ಯ).`,
+        LO2: `<strong>FLN LO-2 (ತರಗತಿ ${cls}):</strong> ಓದಿದ ವಿಷಯವನ್ನು ಅರ್ಥೈಸಿಕೊಂಡು, ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವರು (ಯಾರು?, ಏನು?, ಎಲ್ಲಿ?, ಏಕೆ? ಹಾಗೂ ಮೌಖಿಕ 3-6).`,
+        LO3: `<strong>FLN LO-3 (ತರಗತಿ ${cls}):</strong> ಸರಳ ವಾಕ್ಯಗಳನ್ನು ಸ್ವತಃ ಬರೆಯುವರು — ಸ್ವತಃ 1 ವಾಕ್ಯ, ಸ್ವತಃ 2 ವಾಕ್ಯ, ಸ್ವತಃ 3-5 ವಾಕ್ಯ ಹಾಗೂ ಮೌಖಿಕ (8-10).`,
+        LO4: `<strong>FLN LO-4 (ತರಗತಿ ${cls}):</strong> ದಿನನಿತ್ಯ ಜೀವನದಲ್ಲಿ ಕನ್ನಡ ಭಾಷೆಯನ್ನು ಮಾತನಾಡುವರು ಹಾಗೂ ಬಳಸುವರು (ಕೇಳಿದಾಗ/ದಿನನಿತ್ಯ ಮಾತನಾಡುವ ಹಾಗೂ ಬಳಸುವ ಹಂತಗಳು).`,
+        ALL: `<strong>ಒಟ್ಟು FLN ಪರೀಕ್ಷೆ (ತರಗತಿ ${cls}):</strong> ವಿದ್ಯಾರ್ಥಿಯು FLN ಹಂತದಲ್ಲಿ ಇದ್ದಾನೆಯೇ ಅಥವಾ ಇಲ್ಲವೇ ಎಂದು ಪರೀಕ್ಷಿಸಲು LO-1 ರಿಂದ LO-4 ಎಲ್ಲಾ ಹಂತಗಳ ಸಂಯೋಜಿತ ಪ್ರಶ್ನೆಪತ್ರಿಕೆ.`
+      };
+      box.innerHTML = map[lo];
+    }
+
+    document.getElementById('sgknfln-class').addEventListener('change', () => { updateLODesc(); sgknflnGenerate(); });
+    document.getElementById('sgknfln-lo').addEventListener('change', () => { updateLODesc(); sgknflnGenerate(); });
+    document.getElementById('sgknfln-marks').addEventListener('change', sgknflnGenerate);
+    document.getElementById('sgknfln-test-name').addEventListener('input', syncHeader);
+    document.getElementById('sgknfln-school-name').addEventListener('input', syncHeader);
+    document.getElementById('sgknfln-date').addEventListener('input', syncHeader);
+
+    function syncHeader() {
+      const testName = document.getElementById('sgknfln-test-name').value.trim() || 'FLN ಕನ್ನಡ ಪರೀಕ್ಷೆ';
+      const schoolName = document.getElementById('sgknfln-school-name').value.trim() || 'ಶಾಲೆಯ ಹೆಸರು';
+      const cls = document.getElementById('sgknfln-class').value;
+      const marks = document.getElementById('sgknfln-marks').value;
+      const dt = document.getElementById('sgknfln-date').value.trim();
+
+      document.getElementById('sgknfln-out-school').textContent = schoolName;
+      document.getElementById('sgknfln-out-test').textContent = testName;
+      document.getElementById('sgknfln-out-class').textContent = `${cls}`;
+      document.getElementById('sgknfln-out-marks').textContent = `${marks}`;
+      document.getElementById('sgknfln-out-time').textContent = marks === '10' ? '30 ನಿಮಿಷ' : '45 ನಿಮಿಷ';
+      document.getElementById('sgknfln-out-date').textContent = dt;
+      document.getElementById('sgknfln-eval-total').textContent = marks;
+
+      document.getElementById('sgknfln-ans-school').textContent = schoolName;
+      document.getElementById('sgknfln-ans-test').textContent = `${testName} - ಉತ್ತರ ಪತ್ರಿಕೆ`;
+      document.getElementById('sgknfln-ans-class').textContent = `${cls}`;
+      document.getElementById('sgknfln-ans-marks').textContent = `${marks}`;
+    }
+
+    // ==========================================
+    // BUILDER 1: FLN LO-1 (ALL 4 SUB-STAGES)
+    // ==========================================
+    function buildLO1(marks) {
+      const sections = [];
+      const answers = [];
+      const is20 = marks === 20;
+
+      // Stage 1: Akshara Hanta (Swara, Vyanjana, Kagunita, Ottakshara, Oral 3-6)
+      const kag = sgPick(KAGUNITA_SETS);
+      const kagCells = kag.full.map((ch, idx) => kag.blanks.includes(idx) ? '___' : ch);
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. 1) ಅಕ್ಷರ ಹಂತ : ಸ್ವರ, ವ್ಯಂಜನ, ಕಾಗುಣಿತ, ಒತ್ತಕ್ಷರ ಹಾಗೂ ಮೌಖಿಕ (3-6)</span>
+            <span class="sgknfln-q-marks">(${is20 ? 5 : 2} ಅಂಕ)</span>
+          </div>
+          <div style="font-size:12pt; margin-bottom:4px;">
+            <span class="sgknfln-stage-tag">ಸ್ವರ/ವ್ಯಂಜನ</span> ಸ್ವರಗಳಿಗೆ ವೃತ್ತ ಹಾಕಿ : <strong>ಅ , ಕ , ಇ , ಮ , ಉ , ಪ , ಎ , ರ</strong>
+          </div>
+          <table class="sgknfln-kagunita-table"><tr>${kagCells.map(c => `<td>${c}</td>`).join('')}</tr></table>
+          <div style="font-size:12pt; margin-top:4px;">
+            <span class="sgknfln-stage-tag">ಮೌಖಿಕ (3-6)</span> ಕೆಳಗಿನ ಅಕ್ಷರ ಹಾಗೂ ಒತ್ತಕ್ಷರಗಳನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಓದಿ : <strong>ಕ್ಷ , ಜ್ಞ , ತ್ತ , ಸ್ಮ , ರ್ಯ , ಲ್ಲ</strong>
+          </div>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 1 (ಅಕ್ಷರ ಹಂತ):</strong> ಸ್ವರಗಳು : ಅ, ಇ, ಉ, ಎ | ಕಾಗುಣಿತ : ${kag.blanks.map(i => kag.full[i]).join(', ')} | ಮೌಖಿಕ ಓದು ಪರಿಶೀಲಿಸಿ.</div>`);
+
+      // Stage 2: Pada Hanta (Pictures + Non-ottakshara, Sajati, Vijati, Oral 8-10)
+      const pics = sgShuffle(KN_PICTURES).slice(0, is20 ? 3 : 2);
+      const saj = sgPick(SAJATI_WORDS);
+      const vij = sgPick(VIJATI_WORDS);
+      const nonOt = sgShuffle(NON_OTTAKSHARA_WORDS).slice(0, 3);
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. 2) ಪದ ಹಂತ (2/3/4 ಅಕ್ಷರ) : ಚಿತ್ರ ಪದ, ಸಜಾತಿ/ವಿಜಾತಿ ಒತ್ತಕ್ಷರ ಹಾಗೂ ಮೌಖಿಕ (8-10)</span>
+            <span class="sgknfln-q-marks">(${is20 ? 5 : 3} ಅಂಕ)</span>
+          </div>
+          <div class="sgknfln-pic-grid">
+            ${pics.map((p, i) => `
+              <div class="sgknfln-pic-card">
+                ${p.svg}
+                <div class="sgknfln-pic-label">${i + 1}) ____________</div>
+              </div>
+            `).join('')}
+          </div>
+          <ol class="sgknfln-q-list">
+            <li><span class="sgknfln-stage-tag">ಸಜಾತಿ ಒತ್ತಕ್ಷರ</span> '${saj.w}' ಪದದಲ್ಲಿರುವ ಒತ್ತಕ್ಷರ ಬರೆಯಿರಿ : ________</li>
+            <li><span class="sgknfln-stage-tag">ವಿಜಾತಿ ಒತ್ತಕ್ಷರ</span> '${vij.w}' ಪದದಲ್ಲಿರುವ ಒತ್ತಕ್ಷರ ಬರೆಯಿರಿ : ________</li>
+            <li><span class="sgknfln-stage-tag">ಒತ್ತಕ್ಷರ ರಹಿತ / ಮೌಖಿಕ (8-10)</span> ಪದಗಳನ್ನು ಓದಿ : <strong>${nonOt.join(' , ')}</strong></li>
+          </ol>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 2 (ಪದ ಹಂತ):</strong> ಚಿತ್ರ ಪದಗಳು : ${pics.map((p, i) => `${i + 1}) ${p.word}`).join(', ')} | ಸಜಾತಿ : ${saj.o} | ವಿಜಾತಿ : ${vij.o}</div>`);
+
+      // Stage 3: Vakya Hanta (3 to 5 words - Non-ottakshara, Ottakshara, Oral 12-13)
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. 3) ವಾಕ್ಯ ಹಂತ (3 ರಿಂದ 5 ಪದಗಳು) : ಒತ್ತಕ್ಷರ ರಹಿತ, ಸಹಿತ ಹಾಗೂ ಮೌಖಿಕ (12-13)</span>
+            <span class="sgknfln-q-marks">(${is20 ? 5 : 2} ಅಂಕ)</span>
+          </div>
+          <ol class="sgknfln-q-list">
+            <li><span class="sgknfln-stage-tag">ಒತ್ತಕ್ಷರ ರಹಿತ</span> ಪದಗಳನ್ನು ಸರಿಯಾಗಿ ಜೋಡಿಸಿ ವಾಕ್ಯ ಬರೆಯಿರಿ : <em>ಬಾ / ಕೆಳಗೆ / ಮರದ</em> → _________________________</li>
+            <li><span class="sgknfln-stage-tag">ಒತ್ತಕ್ಷರ ಸಹಿತ</span> ಪದಗಳನ್ನು ಜೋಡಿಸಿ ವಾಕ್ಯ ಬರೆಯಿರಿ : <em>ಸುಂದರವಾಗಿದೆ / ಶಾಲೆ / ನಮ್ಮ</em> → _________________________</li>
+            <li><span class="sgknfln-stage-tag">ಮೌಖಿಕ (12-13)</span> ಸರಾಗವಾಗಿ ಓದಿ ಅರ್ಥ ಹೇಳಿ : <strong>"ಮಕ್ಕಳು ಮೈದಾನದಲ್ಲಿ ಆಟ ಆಡುತ್ತಾರೆ."</strong></li>
+          </ol>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 3 (ವಾಕ್ಯ ಹಂತ):</strong> 1) ಮರದ ಕೆಳಗೆ ಬಾ. | 2) ನಮ್ಮ ಶಾಲೆ ಸುಂದರವಾಗಿದೆ. | 3) ಸರಾಗ ಓದು ಹಾಗೂ ಅರ್ಥ ಪರಿಶೀಲಿಸಿ.</div>`);
+
+      // Stage 4: Para Hanta (3 to 5 sentences - Non-ottakshara, Ottakshara, Oral 15-16)
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. 4) ಪ್ಯಾರಾ ಹಂತ (3 ರಿಂದ 5 ವಾಕ್ಯಗಳು) : ಸರಾಗ ಓದು ಮತ್ತು ಅರ್ಥ (ಮೌಖಿಕ 15-16)</span>
+            <span class="sgknfln-q-marks">(${is20 ? 5 : 3} ಅಂಕ)</span>
+          </div>
+          <div class="sgknfln-passage-box">
+            <span class="sgknfln-stage-tag">ಒತ್ತಕ್ಷರ ರಹಿತ ಪ್ಯಾರಾ</span> ಇದು ಪವನನ ಮನೆ. ಮನೆಯ ಬದಿಗೆ ಒಂದು ಮರ ಇದೆ. ಮರದ ಮೇಲೆ ಗಿಳಿ ಇದೆ. ಪವನನು ಮರದ ಕೆಳಗೆ ಆಟ ಆಡುವನು.<br/><br/>
+            <span class="sgknfln-stage-tag">ಒತ್ತಕ್ಷರ ಸಹಿತ ಪ್ಯಾರಾ</span> ನಮ್ಮ ಊರಿನಲ್ಲಿ ಒಂದು ಸುಂದರ ಶಾಲೆ ಇದೆ. ಶಾಲೆಯ ಮುಂದೆ ದೊಡ್ಡ ಮೈದಾನ ಮತ್ತು ಹಸಿರು ಮರಗಳಿವೆ. ಎಲ್ಲಾ ಮಕ್ಕಳು ಪ್ರತಿದಿನ ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ ಶಾಲೆಗೆ ಬರುತ್ತಾರೆ.
+          </div>
+          <ol class="sgknfln-q-list">
+            <li>ಮರದ ಮೇಲೆ ಏನು ಇದೆ? : ________________________</li>
+            <li><span class="sgknfln-stage-tag">ಮೌಖಿಕ (15-16)</span> ಮೇಲಿನ ಪ್ಯಾರಾಗಳನ್ನು ಸರಾಗವಾಗಿ ಓದಿ, ಅದರ ಅರ್ಥವನ್ನು ಹೇಳಿ.</li>
+          </ol>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 4 (ಪ್ಯಾರಾ ಹಂತ):</strong> 1) ಗಿಳಿ ಇದೆ. | 2) ವಿದ್ಯಾರ್ಥಿಯು ಪ್ಯಾರಾವನ್ನು ಸರಾಗವಾಗಿ ಓದಿ ಅರ್ಥ ಹೇಳಿದರೆ ಪೂರ್ಣ ಅಂಕ ನೀಡಿ.</div>`);
+
+      return { sections, answers };
+    }
+
+    // ==========================================
+    // BUILDER 2: FLN LO-2 (ಯಾರು, ಏನು, ಎಲ್ಲಿ, ಏಕೆ & ಮೌಖಿಕ 3-6)
+    // ==========================================
+    function buildLO2(isUpper, marks) {
+      const sections = [];
+      const answers = [];
+      const is20 = marks === 20;
+      const pool = sgShuffle(isUpper ? LO2_PASSAGES_UPPER : LO2_PASSAGES_BASIC);
+
+      const p1 = pool[0];
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. 1) ಈ ಕೆಳಗಿನ ಗದ್ಯಭಾಗವನ್ನು ಓದಿ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ. (ಯಾರು, ಏನು, ಎಲ್ಲಿ, ಏಕೆ)</span>
+            <span class="sgknfln-q-marks">(8 ಅಂಕ)</span>
+          </div>
+          <div class="sgknfln-passage-box"><strong>ಭಾಗ 1 : ${p1.title}</strong><br/>${p1.text}</div>
+          <ol class="sgknfln-q-list">
+            ${p1.qs.map(q => `<li><span class="sgknfln-stage-tag">${q.tag}</span> ${q.q}<br/>ಉತ್ತರ : __________________________________________________</li>`).join('')}
+          </ol>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 1 (ಭಾಗ 1 ಉತ್ತರಗಳು):</strong> ${p1.qs.map((q, i) => `${i + 1}) [${q.tag}] ${q.a}`).join(' | ')}</div>`);
+
+      if (is20) {
+        const p2 = pool[1];
+        sections.push(`
+          <div class="sgknfln-q-section">
+            <div class="sgknfln-q-heading">
+              <span>ಪ್ರ. 2) ಎರಡನೇ ಗದ್ಯಭಾಗವನ್ನು ಓದಿ ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸಿ. (ಯಾರು, ಏನು, ಎಲ್ಲಿ, ಏಕೆ)</span>
+              <span class="sgknfln-q-marks">(8 ಅಂಕ)</span>
+            </div>
+            <div class="sgknfln-passage-box"><strong>ಭಾಗ 2 : ${p2.title}</strong><br/>${p2.text}</div>
+            <ol class="sgknfln-q-list">
+              ${p2.qs.map(q => `<li><span class="sgknfln-stage-tag">${q.tag}</span> ${q.q}<br/>ಉತ್ತರ : __________________________________________________</li>`).join('')}
+            </ol>
+          </div>
+        `);
+        answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 2 (ಭಾಗ 2 ಉತ್ತರಗಳು):</strong> ${p2.qs.map((q, i) => `${i + 1}) [${q.tag}] ${q.a}`).join(' | ')}</div>`);
+      }
+
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. ${is20 ? 3 : 2}) ಮೌಖಿಕವಾಗಿ (3-6) : ಓದಿದ ವಿಷಯದ ಸಾರಾಂಶವನ್ನು ನಿಮ್ಮ ಮಾತಿನಲ್ಲಿ ಹೇಳಿ.</span>
+            <span class="sgknfln-q-marks">(${is20 ? 4 : 2} ಅಂಕ)</span>
+          </div>
+          <div style="font-size:12pt; padding-left:6px;">(ಶಿಕ್ಷಕರು ವಿದ್ಯಾರ್ಥಿಗೆ ಗದ್ಯಭಾಗದ ಮುಖ್ಯ ಅಂಶವನ್ನು ಮೌಖಿಕವಾಗಿ ಕೇಳಿ ಅಂಕ ನೀಡಬೇಕು.)</div>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. ${is20 ? 3 : 2} (ಮೌಖಿಕ 3-6):</strong> ವಿದ್ಯಾರ್ಥಿಯು ಓದಿದ ವಿಷಯವನ್ನು ಅರ್ಥೈಸಿಕೊಂಡು ಮೌಖಿಕವಾಗಿ ಹೇಳಿದರೆ ಪೂರ್ಣ ಅಂಕ ನೀಡಿ.</div>`);
+
+      return { sections, answers };
+    }
+
+    // ==========================================
+    // BUILDER 3: FLN LO-3 (ಸ್ವತಃ 1, 2, 3-5 ವಾಕ್ಯ & ಮೌಖಿಕ 8-10)
+    // ==========================================
+    function buildLO3(marks) {
+      const sections = [];
+      const answers = [];
+      const is20 = marks === 20;
+
+      // Sub-stage 1: ಸ್ವತಃ 1 ವಾಕ್ಯ (Picture based)
+      const p1 = sgPick(KN_PICTURES);
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. 1) ಸ್ವತಃ 1 ವಾಕ್ಯ : ಚಿತ್ರ ನೋಡಿ ಅದರ ಬಗ್ಗೆ ಸ್ವತಃ 1 ಸರಳ ವಾಕ್ಯ ಬರೆಯಿರಿ.</span>
+            <span class="sgknfln-q-marks">(${is20 ? 4 : 2} ಅಂಕ)</span>
+          </div>
+          <div class="sgknfln-scene-box">
+            ${p1.svg}
+            <div style="flex:1;">
+              <div><strong>ಚಿತ್ರದ ಹೆಸರು :</strong> ${p1.word}</div>
+              <div class="sgknfln-line">1)</div>
+            </div>
+          </div>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 1 (ಸ್ವತಃ 1 ವಾಕ್ಯ ಮಾದರಿ):</strong> ${p1.sent1}</div>`);
+
+      // Sub-stage 2: ಸ್ವತಃ 2 ವಾಕ್ಯ
+      const topic2 = sgPick(['ನನ್ನ ತಾಯಿ', 'ನನ್ನ ಗೆಳೆಯ', 'ನೀರು', 'ಹಸು']);
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. 2) ಸ್ವತಃ 2 ವಾಕ್ಯ : '${topic2}' ಎಂಬ ವಿಷಯದ ಬಗ್ಗೆ ಸ್ವತಃ 2 ಸರಳ ವಾಕ್ಯಗಳನ್ನು ಬರೆಯಿರಿ.</span>
+            <span class="sgknfln-q-marks">(${is20 ? 4 : 2} ಅಂಕ)</span>
+          </div>
+          <div class="sgknfln-write-lines">
+            <div class="sgknfln-line">1)</div>
+            <div class="sgknfln-line">2)</div>
+          </div>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 2 (ಸ್ವತಃ 2 ವಾಕ್ಯ - ${topic2}):</strong> ವಿದ್ಯಾರ್ಥಿಯು ಅರ್ಥಪೂರ್ಣವಾದ 2 ಸರಳ ವಾಕ್ಯಗಳನ್ನು ಸ್ವತಃ ಬರೆದರೆ ಪೂರ್ಣ ಅಂಕ ನೀಡಿ.</div>`);
+
+      // Sub-stage 3: ಸ್ವತಃ 3-5 ವಾಕ್ಯ (Picture Scene)
+      const scene = sgPick(KN_SCENES);
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. 3) ಸ್ವತಃ 3 ರಿಂದ 5 ವಾಕ್ಯ : ಚಿತ್ರ ನೋಡಿ ಸ್ವತಃ 3 ರಿಂದ 5 ಸರಳ ವಾಕ್ಯಗಳನ್ನು ಬರೆಯಿರಿ.</span>
+            <span class="sgknfln-q-marks">(${is20 ? 8 : 4} ಅಂಕ)</span>
+          </div>
+          <div class="sgknfln-scene-box">
+            ${scene.svg}
+            <div class="sgknfln-hint-words">
+              <strong>ಚಿತ್ರದ ಶೀರ್ಷಿಕೆ :</strong> ${scene.title}<br/>
+              <strong>ಸಹಾಯಕ ಪದಗಳು :</strong> ${scene.hints}
+            </div>
+          </div>
+          <div class="sgknfln-write-lines">
+            <div class="sgknfln-line">1)</div>
+            <div class="sgknfln-line">2)</div>
+            <div class="sgknfln-line">3)</div>
+            <div class="sgknfln-line">4)</div>
+            <div class="sgknfln-line">5)</div>
+          </div>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 3 (ಸ್ವತಃ 3-5 ವಾಕ್ಯ ಮಾದರಿ):</strong> ${scene.model}</div>`);
+
+      // Sub-stage 4: ಮೌಖಿಕವಾಗಿ (8-10)
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. 4) ಮೌಖಿಕವಾಗಿ (8-10) : ನೀವು ಬರೆದ ವಾಕ್ಯಗಳನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಓದಿ ಹೇಳಿ.</span>
+            <span class="sgknfln-q-marks">(${is20 ? 4 : 2} ಅಂಕ)</span>
+          </div>
+          <div style="font-size:12pt; padding-left:6px;">(ವಿದ್ಯಾರ್ಥಿಯು ಸ್ವತಃ ಬರೆದ ವಾಕ್ಯಗಳನ್ನು ಶಿಕ್ಷಕರ ಮುಂದೆ ಸರಾಗವಾಗಿ ಓದಿ ತೋರಿಸಬೇಕು.)</div>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 4 (ಮೌಖಿಕ 8-10):</strong> ಬರೆದ ವಾಕ್ಯಗಳನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ಓದಿದರೆ ಪೂರ್ಣ ಅಂಕ ನೀಡಿ.</div>`);
+
+      return { sections, answers };
+    }
+
+    // ==========================================
+    // BUILDER 4: FLN LO-4 (ಮಾತನಾಡುವ ಹಾಗೂ ಬಳಸುವ ಹಂತ)
+    // ==========================================
+    function buildLO4(marks) {
+      const sections = [];
+      const answers = [];
+      const is20 = marks === 20;
+
+      // Sub-stage 1: ಕೇಳಿದಾಗ ಮಾತ್ರ ಮಾತನಾಡುವರು
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. 1) ಕೇಳಿದಾಗ ಮಾತನಾಡುವ ಹಂತ : ಕೆಳಗಿನ ಪ್ರಶ್ನೆಗಳಿಗೆ ಕನ್ನಡದಲ್ಲಿ ಉತ್ತರಿಸಿ.</span>
+            <span class="sgknfln-q-marks">(${is20 ? 4 : 2} ಅಂಕ)</span>
+          </div>
+          <ol class="sgknfln-q-list">
+            <li>ನಿಮ್ಮ ಹೆಸರು ಮತ್ತು ಊರಿನ ಹೆಸರು ಏನು? : ___________________________________</li>
+            <li>ನಿಮಗೆ ಯಾವ ಆಟ ತುಂಬಾ ಇಷ್ಟ? : ___________________________________</li>
+          </ol>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 1 (ಕೇಳಿದಾಗ ಮಾತನಾಡುವುದು):</strong> ವಿದ್ಯಾರ್ಥಿಯು ಸರಿಯಾದ ಕನ್ನಡ ವಾಕ್ಯದಲ್ಲಿ ಉತ್ತರಿಸಿದರೆ ಪೂರ್ಣ ಅಂಕ.</div>`);
+
+      // Sub-stage 2: ದಿನನಿತ್ಯ ಜೀವನದಲ್ಲಿ ಮಾತನಾಡುವರು (Dialogue)
+      const dlg = sgPick(LO4_DIALOGUES);
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. 2) ದಿನನಿತ್ಯ ಜೀವನದಲ್ಲಿ ಮಾತನಾಡುವ ಹಂತ : ಸಂಭಾಷಣೆ ಪೂರ್ಣಗೊಳಿಸಿ.</span>
+            <span class="sgknfln-q-marks">(${is20 ? 6 : 3} ಅಂಕ)</span>
+          </div>
+          <div class="sgknfln-dialogue-box">
+            <strong>${dlg.title}</strong><br/>
+            ${dlg.lines.map(l => `<div>${l}</div>`).join('')}
+          </div>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 2 (ಸಂಭಾಷಣೆ):</strong> ${dlg.ans}</div>`);
+
+      // Sub-stage 3: ಹೇಳಿದಾಗ ಮಾತ್ರ ಬಳಸುವರು (Signboard Reading)
+      const sb = sgPick(KN_SIGNBOARDS);
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. 3) ಸೂಚನೆ ಪಾಲನೆ / ಭಾಷಾ ಬಳಕೆ : ಚಿತ್ರದ ಸೂಚನಾ ಫಲಕ ಓದಿ ಉತ್ತರಿಸಿ.</span>
+            <span class="sgknfln-q-marks">(${is20 ? 4 : 2} ಅಂಕ)</span>
+          </div>
+          <div class="sgknfln-scene-box">${sb.svg}</div>
+          <ol class="sgknfln-q-list">
+            <li>${sb.q1} : _____________________________________</li>
+            <li>${sb.q2} : _____________________________________</li>
+          </ol>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 3 (ಸೂಚನಾ ಫಲಕ):</strong> 1) ${sb.a1} | 2) ${sb.a2}</div>`);
+
+      // Sub-stage 4: ದಿನನಿತ್ಯ ಜೀವನದಲ್ಲಿ ಬಳಸುವರು (Polite / Daily Use + Oral)
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. 4) ದಿನನಿತ್ಯ ಜೀವನದಲ್ಲಿ ಕನ್ನಡ ಬಳಕೆ : ಇಂತಹ ಸಂದರ್ಭದಲ್ಲಿ ನೀವು ಏನು ಹೇಳುವಿರಿ?</span>
+            <span class="sgknfln-q-marks">(${is20 ? 6 : 3} ಅಂಕ)</span>
+          </div>
+          <ol class="sgknfln-q-list">
+            <li>ಗೆಳೆಯನು ನಿಮಗೆ ಸಹಾಯ ಮಾಡಿದಾಗ ನೀವು ಏನು ಹೇಳುವಿರಿ? : _______________________</li>
+            <li>ನಿಮ್ಮಿಂದ ತಪ್ಪಾದಾಗ ನೀವು ಏನು ಹೇಳುವಿರಿ? : _______________________</li>
+            <li><span class="sgknfln-stage-tag">ಮೌಖಿಕ ಬಳಕೆ</span> ನಿಮ್ಮ ಶಾಲೆಯ ಬಗ್ಗೆ 3 ವಾಕ್ಯಗಳನ್ನು ಕನ್ನಡದಲ್ಲಿ ನಿರರ್ಗಳವಾಗಿ ಮಾತನಾಡಿ.</li>
+          </ol>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 4 (ದಿನನಿತ್ಯ ಕನ್ನಡ ಬಳಕೆ):</strong> 1) ಧನ್ಯವಾದಗಳು | 2) ಕ್ಷಮಿಸಿ | 3) ಕನ್ನಡದಲ್ಲಿ ಸ್ಪಷ್ಟವಾಗಿ ಮಾತನಾಡಿದರೆ ಪೂರ್ಣ ಅಂಕ.</div>`);
+
+      return { sections, answers };
+    }
+
+    // ==========================================
+    // BUILDER 5: COMBINED LO-1 TO LO-4 SCREENING
+    // ==========================================
+    function buildAll(isUpper, marks) {
+      const sections = [];
+      const answers = [];
+      const is20 = marks === 20;
+
+      // LO-1 Quick Check
+      const pics = sgShuffle(KN_PICTURES).slice(0, 2);
+      const saj = sgPick(SAJATI_WORDS);
+      const vij = sgPick(VIJATI_WORDS);
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. 1) FLN LO-1 : ಚಿತ್ರದ ಹೆಸರು ಬರೆಯಿರಿ ಹಾಗೂ ಒತ್ತಕ್ಷರ ಗುರುತಿಸಿ.</span>
+            <span class="sgknfln-q-marks">(${is20 ? 5 : 2} ಅಂಕ)</span>
+          </div>
+          <div class="sgknfln-pic-grid">
+            ${pics.map((p, i) => `
+              <div class="sgknfln-pic-card">
+                ${p.svg}
+                <div class="sgknfln-pic-label">${i + 1}) ____________</div>
+              </div>
+            `).join('')}
+          </div>
+          <div style="font-size:12pt; margin-top:4px;">
+            3) ಸಜಾತಿ ಒತ್ತಕ್ಷರ (${saj.w}) : ______ &nbsp;&nbsp;|&nbsp;&nbsp; 4) ವಿಜಾತಿ ಒತ್ತಕ್ಷರ (${vij.w}) : ______
+          </div>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 1 (LO-1):</strong> 1) ${pics[0].word} | 2) ${pics[1].word} | 3) ${saj.o} | 4) ${vij.o}</div>`);
+
+      // LO-2 Quick Check
+      const p1 = sgPick(isUpper ? LO2_PASSAGES_UPPER : LO2_PASSAGES_BASIC);
+      const qCount = is20 ? 4 : 2;
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. 2) FLN LO-2 : ಗದ್ಯಭಾಗ ಓದಿ ಉತ್ತರಿಸಿ. (ಯಾರು, ಏನು, ಎಲ್ಲಿ, ಏಕೆ)</span>
+            <span class="sgknfln-q-marks">(${is20 ? 6 : 3} ಅಂಕ)</span>
+          </div>
+          <div class="sgknfln-passage-box"><strong>${p1.title} :</strong> ${p1.text}</div>
+          <ol class="sgknfln-q-list">
+            ${p1.qs.slice(0, qCount).map(q => `<li><span class="sgknfln-stage-tag">${q.tag}</span> ${q.q} : _______________________</li>`).join('')}
+          </ol>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 2 (LO-2):</strong> ${p1.qs.slice(0, qCount).map((q, i) => `${i + 1}) ${q.a}`).join(' | ')}</div>`);
+
+      // LO-3 Quick Check
+      const scene = sgPick(KN_SCENES);
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. 3) FLN LO-3 : ಚಿತ್ರ ನೋಡಿ ಸ್ವತಃ 3 ಸರಳ ವಾಕ್ಯಗಳನ್ನು ಬರೆಯಿರಿ.</span>
+            <span class="sgknfln-q-marks">(${is20 ? 5 : 3} ಅಂಕ)</span>
+          </div>
+          <div class="sgknfln-scene-box">
+            ${scene.svg}
+            <div class="sgknfln-hint-words"><strong>ಸಹಾಯಕ ಪದಗಳು :</strong> ${scene.hints}</div>
+          </div>
+          <div class="sgknfln-write-lines">
+            <div class="sgknfln-line">1)</div>
+            <div class="sgknfln-line">2)</div>
+            <div class="sgknfln-line">3)</div>
+          </div>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 3 (LO-3 ಮಾದರಿ):</strong> ${scene.model}</div>`);
+
+      // LO-4 Quick Check
+      const sb = sgPick(KN_SIGNBOARDS);
+      sections.push(`
+        <div class="sgknfln-q-section">
+          <div class="sgknfln-q-heading">
+            <span>ಪ್ರ. 4) FLN LO-4 : ದಿನನಿತ್ಯದ ಕನ್ನಡ ಬಳಕೆ ಹಾಗೂ ಮೌಖಿಕ ಸಂಭಾಷಣೆ.</span>
+            <span class="sgknfln-q-marks">(${is20 ? 4 : 2} ಅಂಕ)</span>
+          </div>
+          <div class="sgknfln-scene-box">${sb.svg}</div>
+          <ol class="sgknfln-q-list">
+            <li>${sb.q1} : ___________________________________</li>
+            <li><span class="sgknfln-stage-tag">ಮೌಖಿಕ</span> ನಿಮ್ಮ ಪರಿಚಯವನ್ನು ಕನ್ನಡದಲ್ಲಿ 3 ವಾಕ್ಯಗಳಲ್ಲಿ ಹೇಳಿ.</li>
+          </ol>
+        </div>
+      `);
+      answers.push(`<div class="sgknfln-ans-item"><strong>ಪ್ರ. 4 (LO-4):</strong> 1) ${sb.a1} | 2) ವಿದ್ಯಾರ್ಥಿಯು ಕನ್ನಡದಲ್ಲಿ ಸ್ವಪರಿಚಯ ಹೇಳಿದರೆ ಪೂರ್ಣ ಅಂಕ.</div>`);
+
+      return { sections, answers };
+    }
+
+    // ==========================================
+    // MAIN GENERATOR FUNCTION
+    // ==========================================
+    function sgknflnGenerate() {
+      syncHeader();
+
+      const cls = parseInt(document.getElementById('sgknfln-class').value, 10);
+      const lo = document.getElementById('sgknfln-lo').value;
+      const marks = parseInt(document.getElementById('sgknfln-marks').value, 10);
+      const isUpper = cls >= 6;
+
+      const loTitles = {
+        LO1: 'FLN LO-1 : ವಾಕ್ಯ/ಪ್ಯಾರಾವನ್ನು ಸರಾಗವಾಗಿ ಅರ್ಥಸಹಿತ ಓದಿ, ಅರ್ಥವನ್ನು ಹೇಳುವರು (ಅಕ್ಷರ, ಪದ, ವಾಕ್ಯ, ಪ್ಯಾರಾ ಹಂತ)',
+        LO2: 'FLN LO-2 : ಓದಿದ ವಿಷಯವನ್ನು ಅರ್ಥೈಸಿಕೊಂಡು, ಪ್ರಶ್ನೆಗಳಿಗೆ ಉತ್ತರಿಸುವರು (ಯಾರು, ಏನು, ಎಲ್ಲಿ, ಏಕೆ)',
+        LO3: 'FLN LO-3 : ಸರಳ ವಾಕ್ಯಗಳನ್ನು ಸ್ವತಃ ಬರೆಯುವರು (ಸ್ವತಃ 1, 2, 3-5 ವಾಕ್ಯಗಳು)',
+        LO4: 'FLN LO-4 : ದಿನನಿತ್ಯ ಜೀವನದಲ್ಲಿ ಕನ್ನಡ ಭಾಷೆಯನ್ನು ಮಾತನಾಡುವರು ಹಾಗೂ ಬಳಸುವರು',
+        ALL: 'ಒಟ್ಟು FLN ಕನ್ನಡ ಪರೀಕ್ಷೆ : LO-1, LO-2, LO-3 ಮತ್ತು LO-4 (ಎಲ್ಲಾ ಹಂತಗಳು)'
+      };
+      document.getElementById('sgknfln-out-lo-bar').textContent = loTitles[lo];
+
+      let res;
+      if (lo === 'LO1') res = buildLO1(marks);
+      else if (lo === 'LO2') res = buildLO2(isUpper, marks);
+      else if (lo === 'LO3') res = buildLO3(marks);
+      else if (lo === 'LO4') res = buildLO4(marks);
+      else res = buildAll(isUpper, marks);
+
+      document.getElementById('sgknfln-questions-container').innerHTML = res.sections.join('');
+      document.getElementById('sgknfln-answers-container').innerHTML = res.answers.join('');
+    }
+
+    // ==========================================
+    // PRINT & ANSWER KEY TOGGLE
+    // ==========================================
+    function sgknflnPrint(mode) {
+      document.body.classList.remove('sgknfln-print-paper-only', 'sgknfln-print-key-only', 'sgknfln-print-both');
+      if (mode === 'paper') document.body.classList.add('sgknfln-print-paper-only');
+      else if (mode === 'key') document.body.classList.add('sgknfln-print-key-only');
+      else document.body.classList.add('sgknfln-print-both');
+
+      window.print();
+    }
+
+    function sgknflnToggleKey() {
+      document.getElementById('sgknfln-answer-paper').classList.toggle('sgknfln-hidden');
+    }
+
+    // Initial Load
+    updateLODesc();
+    sgknflnGenerate();
+  </script>
+</body>
+</html>
